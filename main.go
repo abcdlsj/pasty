@@ -48,6 +48,7 @@ var (
 			}
 			return content[:length]
 		},
+		"imageURL": imageURL,
 	}
 
 	tmpl = template.Must(template.New("").Funcs(tmplFuncs).ParseFS(tmplFS, "tmpl/*.html"))
@@ -186,6 +187,13 @@ func getEnvDefault(key, defaultVal string) string {
 		return v
 	}
 	return defaultVal
+}
+
+func imageURL(content string) template.URL {
+	if !strings.HasPrefix(content, "data:image/") {
+		return ""
+	}
+	return template.URL(content)
 }
 
 func main() {

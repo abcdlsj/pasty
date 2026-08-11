@@ -1,24 +1,35 @@
 # Pasty
 
-`Pasty` is a very beautiful `Pastebin` alternative.
-
-You can view more information at my blog [Pasty - Beautiful pastebin website with Go, Turnstile, OAuth](https://abcdlsj.github.io/posts/pasty-go-pastebin-like-website.html)
+Pasty is a small, self-hosted paste service written in Go.
 
 ## Features
-- Beautiful theme and auto dark mode based on system (`water.css`)
-- Cloudflare Turnstile
-- GitHub OAuth
 
-## Images
+- Text and image pastes
+- Raw-only text links with optional filenames
+- Light and dark themes
+- SQLite storage
+- Single-binary deployment with embedded templates and assets
 
-Index page
-<img src="pasty-1.png" width="800">
+## Run locally
 
-Cloudflare Turnstile
-<img src="pasty-2.png" width="800">
+```sh
+go run . -db pastes.db
+```
 
-Paste item page
-<img src="pasty-3.png" width="800">
+Pasty listens on port `8080` by default. Set `PORT` to use another port.
 
-GitHub OAuth
-<img src="pasty-4.png" width="800">
+```sh
+PORT=8090 go run . -db pastes.db
+```
+
+Open <http://127.0.0.1:8080>.
+
+## Test
+
+```sh
+go test ./...
+```
+
+## Data
+
+Pasty stores paste content and metadata in the SQLite file passed through `-db`. Back up this file before replacing or removing an installation.
