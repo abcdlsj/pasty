@@ -2,6 +2,10 @@
 
 Pasty is a small, self-hosted paste service written in Go.
 
+## Demo
+
+![Pasty interface](pasty-demo.png)
+
 ## Features
 
 - Text and image pastes
@@ -16,13 +20,15 @@ Pasty is a small, self-hosted paste service written in Go.
 go run . -db pastes.db
 ```
 
-Pasty listens on port `8080` by default. Set `PORT` to use another port.
+Open <http://127.0.0.1:8080>. Pasty listens on port `8080` by default.
+
+Set `PORT` to use another port:
 
 ```sh
 PORT=8090 go run . -db pastes.db
 ```
 
-Open <http://127.0.0.1:8080>.
+Then open <http://127.0.0.1:8090>.
 
 ## Test
 
